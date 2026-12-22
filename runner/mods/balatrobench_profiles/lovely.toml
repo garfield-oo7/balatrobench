@@ -1,0 +1,50 @@
+# Benchmark helper. Install it only in the bot Proton prefixes, never in the
+# prefix you play in.
+#
+# BALATROBENCH_PROFILE=<1-3>   load that profile slot at startup
+# BALATROBENCH_UNLOCK_ALL=1    unlock the profile's whole collection once
+#                              (same steps as Profile -> Unlock All)
+
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = "self:load_profile(G.SETTINGS.profile or 1)"
+position = "before"
+match_indent = true
+payload = '''
+local _bench_profile = tonumber(os.getenv("BALATROBENCH_PROFILE") or "")
+if _bench_profile and G.PROFILES[_bench_profile] then
+    G.SETTINGS.profile = _bench_profile
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = "boot_timer('prep stage', 'splash prep',1)"
+position = "before"
+match_indent = true
+payload = '''
+if os.getenv("BALATROBENCH_UNLOCK_ALL") == "1" and not G.PROFILES[G.SETTINGS.profile].all_unlocked then
+    G.PROFILES[G.SETTINGS.profile].all_unlocked = true
+    for _, _set in ipairs({G.P_CENTERS, G.P_BLINDS, G.P_TAGS}) do
+        for _, v in pairs(_set) do
+            if not v.demo and not v.wip then
+                v.alerted = true
+                v.discovered = true
+                v.unlocked = true
+            end
+        end
+    end
+    set_profile_progress()
+    set_discover_tallies()
+    G:save_progress()
+    G.FILE_HANDLER.force = true
+    print("BALATROBENCH: unlocked all for profile " .. tostring(G.SETTINGS.profile))
+end
+'''

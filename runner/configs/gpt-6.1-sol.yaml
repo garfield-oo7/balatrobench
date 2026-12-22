@@ -1,0 +1,13 @@
+# Benchmark config: BalatroBench main-leaderboard conditions
+# (default strategy, RED deck, WHITE stake, medium reasoning).
+# Seed and port are passed per game by run_benchmark.py.
+parallel: 1
+deck: [RED]
+stake: [WHITE]
+strategy: [default]
+model: [openai/gpt-6.1-sol]
+api: responses
+base_url: https://api.openai.com/v1
+model_config:
+  reasoning:
+    effort: medium

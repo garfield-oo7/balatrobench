@@ -1,0 +1,12 @@
+# Benchmark config: BalatroBench main-leaderboard conditions
+# (default strategy, RED deck, WHITE stake, medium reasoning).
+# Seed and port are passed per game by run_benchmark.py.
+parallel: 1
+deck: [RED]
+stake: [WHITE]
+strategy: [default]
+model: [anthropic/claude-haiku-5-5]
+api: anthropic
+model_config:
+  reasoning:
+    effort: medium

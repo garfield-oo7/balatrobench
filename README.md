@@ -1,3 +1,28 @@
+> This is my fork of [coder/balatrobench](https://github.com/coder/balatrobench), not run by the BalatroBench maintainers. The analysis tool, the site and the original v1.0.8 leaderboard are upstream's work by S1M0N38 and contributors.
+
+## What this fork adds
+
+BalatroBench turns [BalatroLLM](https://github.com/coder/balatrollm) game logs into a leaderboard of language models playing Balatro. I ran five newer models in the real game and published them next to the original results: **[live leaderboard](https://garfield-oo7.github.io/balatrobench/)**.
+
+- [PR #1](https://github.com/garfield-oo7/balatrobench/pull/1): the site can be hosted from the repository, with a separate data source per benchmark version and a script that shrinks run data.
+- PRs [#2](https://github.com/garfield-oo7/balatrobench/pull/2), [#3](https://github.com/garfield-oo7/balatrobench/pull/3), [#4](https://github.com/garfield-oo7/balatrobench/pull/4), [#5](https://github.com/garfield-oo7/balatrobench/pull/5) and [#6](https://github.com/garfield-oo7/balatrobench/pull/6): one model each. All six are merged in this fork, not upstream.
+
+| Model                       | Games | Wins | Average final round (24 = win) | Estimated API cost |
+| --------------------------- | ----- | ---- | ------------------------------ | ------------------ |
+| Claude Opus 5.5             | 5     | 3    | 21.0                           | $23.86             |
+| GPT-6.1 Sol                 | 15    | 11   | 20.9                           | $33.63             |
+| GPT-6 Luna (high reasoning) | 15    | 0    | 11.7                           | $1.22              |
+| Claude Haiku 5.5            | 15    | 0    | 11.7                           | $1.34              |
+| Claude Sonnet 5.5           | 15    | 0    | 11.7                           | $14.34             |
+
+Conditions: upstream's `default` strategy, Red Deck, White Stake, the five public benchmark seeds, medium reasoning unless noted. Opus played each seed once, the others three times, so its average is less certain. These runs call the providers directly, using my [BalatroLLM PR #88](https://github.com/coder/balatrollm/pull/88) (open), so compare them with the v1.0.8 results only loosely. The [About page](https://garfield-oo7.github.io/balatrobench/about.html) lists the main differences.
+
+Related: my [BalatroLLM fork](https://github.com/garfield-oo7/balatrollm) and [balatro-rl](https://github.com/garfield-oo7/balatro-rl), my reinforcement learning agent for the same game.
+
+The scripts that played these games are in [runner/](runner).
+
+---
+
 <div align="center">
   <h1>BalatroBench</h1>
   <p align="center">
@@ -13,9 +38,6 @@
 </div>
 
 ---
-
-> [!IMPORTANT]
-> **This is an independent fork** of [coder/balatrobench](https://github.com/coder/balatrobench), not run by the BalatroBench maintainers. The site shows the original v1.0.8 leaderboard (loaded unchanged from the BalatroBench CDN) next to independent runs of newer models, added through one pull request per model. See the site's About page for the run conditions.
 
 BalatroBench is a benchmark analysis tool and leaderboard for [BalatroLLM](https://github.com/coder/balatrollm) runs. It processes game data and generates interactive leaderboards comparing LLM models and strategies playing [Balatro](https://www.playbalatro.com/).
 
