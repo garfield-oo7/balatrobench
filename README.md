@@ -17,7 +17,7 @@ BalatroBench turns [BalatroLLM](https://github.com/coder/balatrollm) game logs i
 
 Conditions: upstream's `default` strategy, Red Deck, White Stake, the five public benchmark seeds, medium reasoning unless noted. Opus played each seed once, the others three times, so its average is less certain. These runs call the providers directly, using my [BalatroLLM PR #88](https://github.com/coder/balatrollm/pull/88) (open), so compare them with the v1.0.8 results only loosely. The [About page](https://garfield-oo7.github.io/balatrobench/about.html) lists the main differences.
 
-Related: my [BalatroLLM fork](https://github.com/garfield-oo7/balatrollm) and [balatro-rl](https://github.com/garfield-oo7/balatro-rl), my reinforcement learning agent for the same game.
+Related: my [BalatroLLM fork](https://github.com/garfield-oo7/balatrollm) and [balatro_rl](https://github.com/garfield-oo7/balatro_rl), my reinforcement learning agent for the same game.
 
 The scripts that played these games are in [runner/](runner).
 
